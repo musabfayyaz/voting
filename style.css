@@ -1,0 +1,228 @@
+/*
+    LUXURY AUTOMOTIVE UI REDESIGN
+    -----------------------------
+    - Inspired by: BMW, Rolls-Royce, Apple
+    - Aesthetic: Dark, minimal, premium, engineered
+    - Techniques: Glassmorphism, layered depth, subtle motion
+*/
+
+/* --- 1. DESIGN SYSTEM & ROOT VARIABLES --- */
+:root {
+    /* Palette */
+    --color-background: #0a0a0a; /* Deep graphite black */
+    --color-panel-background: rgba(28, 28, 30, 0.75); /* Glassmorphic panel */
+    --color-text-primary: #f5f5f7; /* Apple's off-white for clarity */
+    --color-text-secondary: #8d8d92; /* Muted silver-grey */
+    --color-border: rgba(138, 138, 142, 0.3); /* Subtle chrome border */
+    --color-glow: rgba(192, 192, 192, 0.05); /* Soft silver glow */
+    --color-accent: #007aff; /* A sharp, modern blue for focus, like a dashboard light */
+
+    /* Typography */
+    --font-family-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    /* Spacing & Radii */
+    --spacing-unit: 8px;
+    --border-radius-panel: 24px;
+    --border-radius-button: 16px;
+
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* --- 2. BASE & LAYOUT --- */
+body {
+    font-family: var(--font-family-main);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    margin: 0;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Add a subtle background pattern for texture */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background-image: radial-gradient(circle at 25% 25%, var(--color-glow) 2%, transparent 30%);
+    z-index: -1;
+}
+
+header {
+    text-align: center;
+    padding: calc(var(--spacing-unit) * 12) var(--spacing-unit);
+    margin-bottom: calc(var(--spacing-unit) * 4);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg, var(--color-text-secondary), var(--color-text-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    margin-top: var(--spacing-unit);
+    font-size: 1.25rem;
+    color: var(--color-text-secondary);
+    font-weight: 400;
+}
+
+main {
+    padding: calc(var(--spacing-unit) * 4);
+}
+
+.teacher-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: calc(var(--spacing-unit) * 4);
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* --- 3. PREMIUM PANEL (CARD) REDESIGN --- */
+.card {
+    /* Glassmorphism */
+    background: var(--color-panel-background);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-panel);
+    padding: calc(var(--spacing-unit) * 4);
+    
+    /* Layered Depth */
+    box-shadow: 
+        0 0 40px var(--color-glow),
+        inset 0 1px 1px rgba(255, 255, 255, 0.05);
+
+    text-align: center;
+    will-change: transform, box-shadow;
+    transition: var(--transition-smooth);
+    
+    /* Staggered animation entry */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Stagger animation delay for each card */
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+.card:nth-child(5) { animation-delay: 0.5s; }
+/* ... continue for more cards if needed */
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        0 0 60px var(--color-glow),
+        0 20px 30px rgba(0,0,0,0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    border-color: rgba(138, 138, 142, 0.5);
+}
+
+.card-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin: 0 auto calc(var(--spacing-unit) * 3);
+    font-size: 2.5rem;
+    font-weight: 500;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Neumorphic/Engraved feel */
+    background: linear-gradient(145deg, #1f1f21, #18181a);
+    box-shadow: 
+        inset 4px 4px 8px #131314, 
+        inset -4px -4px 8px #232325;
+}
+
+.card-content h2 {
+    margin: 0 0 calc(var(--spacing-unit) / 2);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.card-content p {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+}
+
+/* --- 4. VOTE BUTTON MICRO-INTERACTION --- */
+.vote-btn {
+    width: 100%;
+    padding: calc(var(--spacing-unit) * 1.5);
+    margin-top: calc(var(--spacing-unit) * 3);
+    
+    font-family: var(--font-family-main);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-button);
+    
+    cursor: pointer;
+    will-change: transform, background-color, color;
+    transition: var(--transition-smooth);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vote-btn:hover:not(:disabled) {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 122, 255, 0.3);
+}
+
+.vote-btn:disabled {
+    cursor: not-allowed;
+}
+
+.vote-btn.voted {
+    background-color: transparent;
+    border-color: var(--color-text-primary);
+    color: var(--color-text-primary);
+    transform: scale(1.05);
+}
+
+.vote-btn .icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-right: var(--spacing-unit);
+    transition: var(--transition-smooth);
+}
+
+/* --- 5. FOOTER & ANIMATIONS --- */
+footer {
+    text-align: center;
+    padding: calc(var(--spacing-unit) * 6) var(--spacing-unit);
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    margin-top: calc(var(--spacing-unit) * 4);
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
